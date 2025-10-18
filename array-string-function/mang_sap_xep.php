@@ -24,7 +24,9 @@
     }
 
     function hoan_vi(&$a, &$b) {
-        $t = $a; $a = $b; $b = $t;
+        $t = $a;
+        $a = $b; 
+        $b = $t;
     }
 
     function sap_tang($mang) {

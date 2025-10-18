@@ -25,7 +25,7 @@
         return implode(' ', $arr);
     }
 
-    function timMaxTrongMang($arr) {
+    function timMax($arr) {
         $max = null;
         foreach ($arr as $v) {
             if ($max === null || $v > $max) $max = $v;
@@ -33,7 +33,7 @@
         return $max;
     }
 
-    function timMinTrongMang($arr) {
+    function timMin($arr) {
         $min = null;
         foreach ($arr as $v) {
             if ($min === null || $v < $min) $min = $v;
@@ -59,8 +59,8 @@
             $n = intval($n);
             $arr = taoMang($n);
             $mang = xuatMang($arr);
-            $max_val = timMaxTrongMang($arr);
-            $min_val = timMinTrongMang($arr);
+            $max_val = timMax($arr);
+            $min_val = timMin($arr);
             $tong = tongMang($arr);
         } else {
             $mang = $max_val = $min_val = $tong = 'Dữ liệu không hợp lệ!';

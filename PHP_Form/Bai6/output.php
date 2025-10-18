@@ -8,7 +8,10 @@
 </head>
 
 <?php
-function validateNumber(...$numbers) {
+function validateNumber() {
+    // Lấy tất cả đối số truyền vào (thay cho toán tử variadic `...`)
+    $numbers = func_get_args();
+
     for ($i = 0; $i < count($numbers); $i++) {
         if (!is_numeric($numbers[$i])) {
             return false;
@@ -17,13 +20,23 @@ function validateNumber(...$numbers) {
     return true;
 }
 
-if (isset($_POST["btnsubmit"])) {
-    if (validateNumber($_POST["chon"], $_POST["One"], $_POST["Two"])) {
-        $chon = $_POST["chon"];
-        $One = $_POST["One"];
-        $Two = $_POST["Two"];
+// Thiết lập giá trị mặc định để tránh cảnh báo undefined variable
+$chon = null;
+$One = '';
+$Two = '';
+$Three = '';
+$phepTinh = '';
 
-        switch ($chon) {
+if (isset($_POST["btnsubmit"])) {
+    // Lấy giá trị an toàn (nếu không tồn tại sẽ là chuỗi rỗng)
+    $chon = isset($_POST["chon"]) ? $_POST["chon"] : null;
+    $One = isset($_POST["One"]) ? $_POST["One"] : '';
+    $Two = isset($_POST["Two"]) ? $_POST["Two"] : '';
+
+    // Kiểm tra số hợp lệ
+    if (validateNumber($chon, $One, $Two)) {
+        // Ép kiểu cho phép tính
+        switch ((int)$chon) {
             case 1:
                 $phepTinh = "Cộng";
                 $Three = $One + $Two;
@@ -38,7 +51,7 @@ if (isset($_POST["btnsubmit"])) {
                 break;
             case 4:
                 $phepTinh = "Chia";
-                if ($Two == 0) {
+                if ((float)$Two == 0.0) {
                     $Three = "Không thể chia cho 0";
                 } else {
                     $Three = $One / $Two;
@@ -49,6 +62,9 @@ if (isset($_POST["btnsubmit"])) {
                 $Three = "Phép tính không hợp lệ";
                 break;
         }
+    } else {
+        // Nếu không phải số
+        $Three = 'Dữ liệu không hợp lệ';
     }
 } else {
     header("Location: input.php");

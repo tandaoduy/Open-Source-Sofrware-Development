@@ -16,12 +16,12 @@ function echoValue($var)
 }
 
 if (isset($_POST["btnsend"])) {
-    $fullname = $_POST['fullname'] ?? '';
-    $address  = $_POST['address']  ?? '';
-    $phone    = $_POST['phone']    ?? '';
-    $gender   = $_POST['gender']   ?? '';
-    $country  = $_POST['country']  ?? '';
-    $note     = $_POST['note']     ?? '';
+    $fullname = isset($_POST['fullname']) ? $_POST['fullname'] : '';
+    $address  = isset($_POST['address'])  ? $_POST['address']  : '';
+    $phone    = isset($_POST['phone'])    ? $_POST['phone']    : '';
+    $gender   = isset($_POST['gender'])   ? $_POST['gender']   : '';
+    $country  = isset($_POST['country'])  ? $_POST['country']  : '';
+    $note     = isset($_POST['note'])     ? $_POST['note']     : '';
 
     if (empty($fullname)) {
         $error = "Họ tên không được để trống";
