@@ -19,9 +19,12 @@
         foreach ($parts as $p) {
             $p = trim($p);
             if ($p === '') continue;
+            // Nếu không phải số -> lỗi
             if (!is_numeric($p)) return [null, 'Dữ liệu không hợp lệ!'];
             $arr[] = $p + 0;
         }
+        // Nếu không có số nào hợp lệ (ví dụ người nhập ",,,") -> lỗi
+        if (count($arr) === 0) return [null, 'Dữ liệu không hợp lệ!'];
         return [$arr, ''];
     }
 
