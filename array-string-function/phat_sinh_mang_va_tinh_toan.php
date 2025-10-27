@@ -69,9 +69,9 @@
     ?>
 
     <form action="phat_sinh_mang_va_tinh_toan.php" method="post">
-        <table align="center" bgcolor="#FFF0F7" style=" border: 2px solid white; border-collapse: separate ;">
+        <table align="center" bgcolor="#FFF0F7" style=" border-collapse: collaspe ;">
             <tr>
-                <td colspan="2" align="center" bgcolor="#A70F74" style="color: white; font-weight: bold;">
+                <td colspan="2" align="center" style="background-color: #A70F74; color:white">
                     PHÁT SINH MẢNG VÀ TÍNH TOÁN
                 </td>
             </tr>

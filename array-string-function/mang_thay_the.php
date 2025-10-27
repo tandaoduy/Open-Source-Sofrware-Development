@@ -26,6 +26,7 @@
             if (!is_numeric($p)) return [null, 'Dữ liệu không hợp lệ!'];
             $arr[] = $p + 0;
         }
+        if (count($arr) === 0) return [null, 'Dữ liệu không hợp lệ!'];
         return [$arr, ''];
     }
 
